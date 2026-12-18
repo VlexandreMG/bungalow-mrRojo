@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -58,8 +59,9 @@ Flight::route('POST /devis', function () {
     $saisie = demande();          // champs du formulaire
     $jour = jourDuFormulaire();   // date du jour (simulation)
 
-    // Les contrôles (R1 à R4, puis R2) viendront ici, via des classes de src/.
-    $erreurs = [];
+    // Instancier ValidationDemande avec la fonction checkDate()
+    $validation = new ValidationDemande();
+    $erreurs = $validation->checkDate($saisie['arrivee'], $saisie['depart']);
 
     page([
         'saisie' => $saisie,
