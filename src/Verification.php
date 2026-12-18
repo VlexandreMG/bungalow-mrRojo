@@ -76,7 +76,7 @@ final class Verification
     {
         foreach (self::getAllReservations() as $reservation) {
             self::annulerStatutReservation((int) $reservation['id']);
-            Remise::ajouterRemise((int) $reservation['id']);
+            // Remise::ajouterRemise((int) $reservation['id']);
         }
 
         return self::getAllReservations();

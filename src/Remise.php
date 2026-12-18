@@ -10,25 +10,27 @@ final class Remise{
         $remise = 0;
         $verification = Verification::getById($reservation);
         $ecartJour = Dates::ecartJours($verification['arrivee'], $verification['depart']);
-        $nbNuit = $ecartJour-1;
+        $nbNuit = $ecartJour;
         if($nbNuit >= 7){
             $remise = 10;
         }
-        else if($nbNuit>=14){
+        if($nbNuit>=14){
             $remise = 15;
         }
         return $remise;
     }
     public static function ajouterRemise(int $reservationId){
         $reservation = Verification::getById($reservationId);
+        $valeurNet = $reservation['net'];
         $remise = self::getRemise($reservationId);
         if($remise > 0){
-            $valeurNet = $reservation['net'] - ($reservation['net'] * $remise / 100);
+            $valeurNet = $valeurNet - ($valeurNet * $remise / 100);
             $stmt = Base::ouvrir()->prepare(
                 "UPDATE reservation SET net = :valeurNet WHERE id = :reservationId"
             );
             $stmt->execute(['valeurNet' => $valeurNet, 'reservationId' => $reservationId]);
         }
+
     }
 
 }
