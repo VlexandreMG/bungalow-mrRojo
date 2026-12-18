@@ -2,6 +2,7 @@
 namespace Bungalows;
 
 use DateTimeImmutable;
+use Bungalows\Bungalow;
 
 class ValidationDemande {
     /**
@@ -34,6 +35,22 @@ class ValidationDemande {
             $erreurs[] = "Le départ doit être strictement après l'arrivée.";
         }
 
+        return $erreurs;
+    }
+
+    public function checkCapacite($enfant , $adulte, $bungalow) {
+        $erreurs = [];    
+
+        if ($enfant == 0 || $adulte == 0) {
+            $erreurs[] = "Les identifiants sont invalides.";
+        }
+
+        $new_enfant = intdiv($enfant + 1, 2);
+
+        if (($adulte + $new_enfant) > $bungalow['capacite']) {
+            $erreurs[] = "Vous dépasser la limite correspondante.";
+        }
+        
         return $erreurs;
     }
 }

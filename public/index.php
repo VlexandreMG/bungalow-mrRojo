@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\ValidationDemande;
+use Bungalows\Bungalow;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -72,14 +73,14 @@ Flight::route('POST /devis', function () {
     $adulte = $saisie['adultes'];
     $enfant = $saisie['enfants'];
 
-    
     $validation = new ValidationDemande();
     $erreurs = $validation->checkDate($arrivee, $depart, Dates::lire($jour));
+    $erreurs2 = $validation->checkCapacite($enfant, $adulte, $bung);
 
     page([
         'saisie' => $saisie,
-        'resultat' => $erreurs !== []
-            ? ['erreurs' => $erreurs]
+        'resultat' => $erreurs2 !== []
+            ? ['erreurs' => $erreurs2]
             : ['lignes' => [['Demande du ' . $jour, 'acceptable']]],
     ]);
 });
