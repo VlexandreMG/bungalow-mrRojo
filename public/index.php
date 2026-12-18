@@ -75,6 +75,7 @@ Flight::route('POST /devis', function () {
             : ['lignes' => [['Demande du ' . $jour, 'acceptable']]],
     ]);
 });
+
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
