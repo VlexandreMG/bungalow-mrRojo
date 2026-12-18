@@ -25,5 +25,5 @@ INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adulte
 INSERT INTO reservation(id_bungalow, nom_client, email,arrivee, depart, adultes, enfants , net,taxe, verse, cree_le) VALUES 
 (2, 'Rajaonarivelo Lalao', 'raja@exemple.mg', '2027-03-01', '2027-03-08', 2, 0, 180000, 12000, 108000, '2027-02-01');
 
-INSERT INTO reservation(id_bungalow, nom_client, email,arrivee, depart, adultes, enfants , net,taxe, verse, cree_le) VALUES 
-(2, 'Rabary Jaona', 'rabary@exemple.mg','2027-03-08', '2027-03-24', 2, 0, 180000, 12000, 108000, '2027-02-01');
+INSERT INTO reservation(id_bungalow, nom_client, email,arrivee, depart, adultes, enfants , net,taxe,  cree_le) VALUES 
+(2, 'Rabary Jaona', 'rabary@exemple.mg','2027-03-06', '2027-03-24', 2, 0, 180000, 12000, '2027-02-01');

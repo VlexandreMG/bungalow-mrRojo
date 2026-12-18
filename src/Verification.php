@@ -6,6 +6,8 @@ namespace Bungalows;
 use PDO;
 use Bungalows\Base;
 use Bungalows\Remise;
+use Bungalows\Dates;
+use Bungalows\Payement;
 final class Verification
 {
     public static function getById(int $reservationId): ?array
@@ -67,7 +69,7 @@ final class Verification
         }
 
         $stmt = Base::ouvrir()->prepare(
-            "UPDATE reservation SET statut = 'ANNULEE' WHERE id = :reservationId"
+            "UPDATE reservation SET statut = 'ANNULEE' ,annulee_le = now WHERE id = :reservationId"
         );
         $stmt->execute(['reservationId' => $reservationId]);
     }
@@ -77,6 +79,7 @@ final class Verification
         foreach (self::getAllReservations() as $reservation) {
             self::annulerStatutReservation((int) $reservation['id']);
             // Remise::ajouterRemise((int) $reservation['id']);
+            Payement::versement((int) $reservation['id']);
         }
 
         return self::getAllReservations();
