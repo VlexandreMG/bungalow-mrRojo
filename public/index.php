@@ -60,6 +60,7 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function () {
     $saisie = demande();          // champs du formulaire
     $jour = jourDuFormulaire();   // date du jour (simulation)
+    $erreur = [] ;
 
     // Instancier ValidationDemande avec la fonction checkDate()
     // Transformer arrivée et départ en dates AAAA-MM-JJ : null si ce n'est pas une vraie date (ex. 2027-02-30)
@@ -74,13 +75,13 @@ Flight::route('POST /devis', function () {
     $enfant = $saisie['enfants'];
 
     $validation = new ValidationDemande();
-    $erreurs = $validation->checkDate($arrivee, $depart, Dates::lire($jour));
-    $erreurs2 = $validation->checkCapacite($enfant, $adulte, $bung);
+    $erreur[] = $validation->checkDate($arrivee, $depart, Dates::lire($jour));
+    $erreur[] = $validation->checkCapacite($enfant, $adulte, $bung);
 
     page([
         'saisie' => $saisie,
-        'resultat' => $erreurs2 !== []
-            ? ['erreurs' => $erreurs2]
+        'resultat' => $erreur !== []
+            ? ['erreurs' => $erreur]
             : ['lignes' => [['Demande du ' . $jour, 'acceptable']]],
     ]);
 });

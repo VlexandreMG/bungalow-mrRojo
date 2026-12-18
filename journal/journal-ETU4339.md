@@ -6,7 +6,15 @@
    
     
    
-   **Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
+      
+   
+    
+   
+     
+   
+    
+   
+    **Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
    
     
    
@@ -22,7 +30,7 @@
    
     
    
-    **Numéro étudiant :** ETU4339  
+       
    
     
    
@@ -38,7 +46,7 @@
    
     
    
-    **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
+     **Numéro étudiant :** ETU4339  
    
     
    
@@ -46,10 +54,51 @@
    
     
    
-   **Journal**  
+      
+   
+    
+   
+     
+   
+    
+   
+       
+   
+    
+   
+     
+   
+    
+   
+      
+   
+    
+   
+     
+   
+    
+   
+     **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
+   
+    
+   
+     
+   
+    
+   
+      
+   
+    
+   
+     
+   
+    
+   
+    **Journal**  
   
 |  |  |  |  |  |  |  |  
 | - | - | - | - | - | - | - |  
+|   |    |    |    |    |    |    |  
 |   |    |    |    |    |    |    |  
 |   |    |    |    |    |    |    |  
 |   |    |    |    |    |    |    |  
@@ -62,6 +111,7 @@
 | 6 |  18/12 13h49 |  1 |  Achèvement de R1 : fonction `checkDate()` (dates réelles, arrivée pas dans le passé, départ après l'arrivée) |  `a82b973` |  Date du jour 2026-12-18 : 30 février 2027, `2027-2-5`, 10 → 10 février 2027, 10 → 12 décembre 2026 refusés ; 18 → 20 décembre 2026 et 10 → 13 février 2027 acceptés |  Une date invalide affiche seule son refus |  
 | 7 |  18/12 14h47 |  1 |  Ajout de `getBungalowById()` dans `src/Bungalow.php` : récupérer le bungalow par son id (requête préparée, paramètre lié) |  `a19b2ac` |  id 2 → Vanille (capacité 4, 180 000 Ar) ; id 99 → `null` |  Servira pour la capacité (R3) et le refus d'un bungalow inexistant |  
 | 8 |  18/12 15h26 |  1 |  Contrôle de capacité `checkCapacite()` (R3) : `adultes + intdiv(enfants + 1, 2)` ≤ capacité ; correction de l'erreur 500 (`use Bungalows\Bungalow;` manquant) |  `caa4ec9` |  Date du jour 2026-12-18, 10 → 13 février 2027 : Ylang 2 + 1 refusé, Vanille 2 + 4 accepté, Vanille 2 + 5 refusé, Vanille 0 + 1 refusé |  Encore quelque erreurs à corriger |  
+| 9 |  18/12 15h43 |  1 |  Correction de `checkCapacite()` : `$adulte < 1` au lieu de `$enfant == 0 \|\| $adulte == 0` (0 enfant est permis, R4), messages de refus plus clairs |  `17e10e7` |  Date du jour 2026-12-18, Vanille 10 → 13 février 2027 : 2 + 0 accepté, 2 + 4 accepté, 0 + 1 refusé (au moins un adulte) ; Ylang 2 + 1 refusé (pas assez de place) |  Reste plus qu’à afficher les erreurs de L1 |  
   
    
    
@@ -78,10 +128,27 @@
    
     
    
-   **Relectures croisées**  
+      
+   
+    
+   
+     
+   
+    
+   
+      
+   
+    
+   
+     
+   
+    
+   
+    **Relectures croisées**  
   
 |  |  |  |  |  
 | - | - | - | - |  
+|   |    |    |    |  
 |   |    |    |    |  
 |   |    |    |    |  
 |   |    |    |    |  
@@ -104,10 +171,27 @@
    
     
    
-   **Étiquettes de fin de niveau posées par moi**  
+      
+   
+    
+   
+     
+   
+    
+   
+      
+   
+    
+   
+     
+   
+    
+   
+    **Étiquettes de fin de niveau posées par moi**  
   
 |  |  |  |  
 | - | - | - |  
+|   |    |    |  
 |   |    |    |  
 |   |    |    |  
 |   |    |    |  
@@ -124,3 +208,11 @@
     
    
      
+   
+    
+   
+     
+   
+    
+   
+      

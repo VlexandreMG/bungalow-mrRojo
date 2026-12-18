@@ -1,13 +1,20 @@
 **Journal d'usage de l'IA individuel (exemple rempli)**  
-**Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
    
- **Numéro étudiant :** ETU4339  
+ **Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
    
- **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
-**Journal**  
+    
+   
+  **Numéro étudiant :** ETU4339  
+   
+    
+   
+  **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
+   
+ **Journal**  
   
 |  |  |  |  |  |  |  |  |  
 | - | - | - | - | - | - | - | - |  
+|   |    |    |    |    |    |    |    |  
 | **N°** |  **Heure** |  **Outil et modèle** |  **Demande (résumé en une phrase)** |  **Réponse : gardée, modifiée ou rejetée** |  **Vos modifications** |  **Vérification faite (jeu d'essai, relecture)** |  **Hash du commit** |  
 | 1 |  à compléter |  Claude Code, Claude Opus 5.5 |  Compléter mon fichier de routes `app/config/routes.php` |  Rejetée |  L'IA avait créé des routes dans `app/config/`, des contrôleurs et une classe de validation R1 dans `src/`. Après relecture de la consigne (routes dans `public/index.php`), je lui ai fait déplacer les routes, puis j'ai tout retiré pour repartir étape par étape |  Essais curl de R1 (30 février, `2027-2-5`, départ = arrivée, arrivée passée) faits par l'IA ; code finalement non conservé |  45a163c   |  
 | 2 |  à compléter |  Claude Code, Claude Opus 5.5 |  Expliquer comment faire R1 et le fonctionnement global du projet (requête, niveaux, cycle Git) |  Gardée (explication, pas de code) |  Aucune |  Relecture avec `tp-etudiant.md` (§1.1, §1.4, §2.4) |  45a163c |  
@@ -19,10 +26,13 @@
 | 8 |  14h47 |  Claude Code, Claude Opus 5.5 |  Écrire `getBungalowById()` à partir de ma to-do (ouvrir la connexion, requête préparée, retour), avec mes étapes en commentaires |  Modifiée |  `WHERE id = $id_bungalow` remplacé par un paramètre lié `:id` (injection SQL, l'énoncé exige des paramètres liés) ; retour de la ligne du bungalow ou `null` au lieu du statement ; fonction placée dans une nouvelle classe `src/Bungalow.php` |  Essai en PHP : id 2 → Vanille (capacité 4, 180 000 Ar), id 99 → `null` |  a19b2ac |  
 | 9 |  à compléter |  Claude Code, Claude Opus 5.5 |  Trouver mes erreurs dans `checkAvailable()` et l'origine de l'erreur 500 |  Gardée |  Ajout de `use Bungalows\Bungalow;` dans `index.php` (cause du 500 : classe `Bungalow` introuvable) ; fonction renommée `checkCapacite()` (R3, pas la disponibilité R2) |  Page à nouveau en 200 sur `POST /devis` |  caa4ec9 |  
 | 10 |  à compléter |  Claude Code, Claude Opus 5.5 |  Arrondir `$enfant / 2` à l'entier supérieur |  Gardée |  Choix de `intdiv($enfant + 1, 2)` plutôt que `ceil()`, pour rester en entiers (pas de `float`) |  Tableau 0 à 5 enfants ; jeux d'essai R3 : Ylang 2 + 1 refusé, Vanille 2 + 4 accepté, Vanille 2 + 5 refusé |  caa4ec9 |  
+| 11 |  à compléter |  Claude Code, Claude Opus 5.5 |  Comment marche `intdiv` exactement, et pourquoi `+ 1` |  Gardée (explication, pas de code) |  Aucune : j'ai reformulé moi-même (« le `+ 1` évite de jeter l'enfant seul ») |  Relecture du tableau 0 à 7 enfants donné par l'IA |  17e10e7 |  
   
    
-**Bilan personnel**  
+   
+   
+ **Bilan personnel**  
 1. J’ai un meilleur contrôle de mon code lorsque je reflechis avant d’utiliser l’IA.  
-**Déclaration**  
+ **Déclaration**  
 - Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.  
 - Je peux expliquer l'ensemble du code livré.  
