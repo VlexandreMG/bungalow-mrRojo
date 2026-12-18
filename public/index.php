@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -60,8 +61,12 @@ Flight::route('POST /devis', function () {
     $jour = jourDuFormulaire();   // date du jour (simulation)
 
     // Instancier ValidationDemande avec la fonction checkDate()
+    // Transformer arrivée et départ en dates AAAA-MM-JJ : null si ce n'est pas une vraie date (ex. 2027-02-30)
+    $arrivee = Dates::lire($saisie['arrivee']);
+    $depart = Dates::lire($saisie['depart']);
+
     $validation = new ValidationDemande();
-    $erreurs = $validation->checkDate($saisie['arrivee'], $saisie['depart']);
+    $erreurs = $validation->checkDate($arrivee, $depart);
 
     page([
         'saisie' => $saisie,

@@ -19,7 +19,7 @@
 | 1 |  18/12 11h24 |  1 |  Ajout des fichiers journaux(R1) |  05f170a |  Pas de jeu d’essaie |  Pas de remarque |  
 | 2 |  18/12 11h26 |  1 |  Régler les informations personnelles du journal (R1) |  daf95fc |  Pas de jeu d’essaie |  Pas de remarque |  
 | 3 |  18/12 13h02 |  1 |  Ajout de la route pour /devis (R1) |  005212c |  Pas de jeu d’essaie |  La route est infamilier. |  
-| 4 |  18/12 12h20 |  2 |  Saison de chaque nuit (R5) |  `e90d41b` |  1er mai, 14 juillet, 15 décembre |  Haute saison de fin d'année : `ou`, pas `et` |  
+| 4 |  18/12 13h21 |  1 |  Instancier validationDemande |  `f41cf47` |  Pas de jeu d’essaie |  Les syntaxes sont pas difficiles en faite |  
 | 5 |  18/12 12h50 |  2 |  Prix d'une nuit, week-end, arrondi entier (R6) |  `18f7a5d` |  Vanille vendredi 5 février : 216 000 |  Calcul en entiers, plus de `float` |  
   
    
