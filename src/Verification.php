@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use PDO;
-
+use Bungalows\Base;
+use Bungalows\Remise;
 final class Verification
 {
     public static function getById(int $reservationId): ?array
@@ -75,6 +76,7 @@ final class Verification
     {
         foreach (self::getAllReservations() as $reservation) {
             self::annulerStatutReservation((int) $reservation['id']);
+            Remise::ajouterRemise((int) $reservation['id']);
         }
 
         return self::getAllReservations();
