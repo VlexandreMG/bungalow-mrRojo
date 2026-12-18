@@ -1,14 +1,14 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme : Alexandre et Christelle
+**Groupe / classe : Groupe A , P18 
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | Alexandre | Christelle |
+| 2 | | Christelle |
 | 3 | | |
 
 ## Architecture choisie
@@ -29,9 +29,14 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. ## Niveau 1 : 
+
+La date d'arrivée peut être la date de départ parce qu'il se peut que les voyageurs peuvent avoir une urgence et doivent quitter les lieux. 
+
 2. 
 
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
+
+
