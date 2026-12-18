@@ -41,14 +41,14 @@ class ValidationDemande {
     public function checkCapacite($enfant , $adulte, $bungalow) {
         $erreurs = [];    
 
-        if ($enfant == 0 || $adulte == 0) {
-            $erreurs[] = "Les identifiants sont invalides.";
+        if ($adulte < 1) {
+            $erreurs[] = "Ils faut au moins un adulte.";
         }
 
         $new_enfant = intdiv($enfant + 1, 2);
 
         if (($adulte + $new_enfant) > $bungalow['capacite']) {
-            $erreurs[] = "Vous dépasser la limite correspondante.";
+            $erreurs[] = "Il n'y a pas assez de place.";
         }
         
         return $erreurs;
