@@ -31,15 +31,19 @@ class ValidationDemande {
         }
 
         // si le départ n'est pas strictement après l'arrivée
-        if ($depart <= $arrivee) {
+        if ($depart >= $arrivee) {
             $erreurs[] = "Le départ doit être strictement après l'arrivée.";
         }
 
         return $erreurs;
     }
 
-    public function checkCapacite($enfant , $adulte, $bungalow) {
+    public function checkCapacite($enfant , $adulte, $bungalow): array {
         $erreurs = [];    
+
+        if ($bungalow === null) {
+            $erreurs[] = "Ce bungalow n'existe pas.";
+        }
 
         if ($adulte < 1) {
             $erreurs[] = "Ils faut au moins un adulte.";
