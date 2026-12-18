@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** MIALISOA Tsiky Christelle
+**Numéro étudiant :** ETU4225
+**Binôme avec :** RAKOTOMALALA Andriatsiory Alexandre (ETU4339)
 
 ## Règle
 
