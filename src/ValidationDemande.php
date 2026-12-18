@@ -2,6 +2,7 @@
 namespace Bungalows;
 
 use DateTimeImmutable;
+use Bungalows\Bungalow;
 
 class ValidationDemande {
     /**
@@ -30,10 +31,39 @@ class ValidationDemande {
         }
 
         // si le départ n'est pas strictement après l'arrivée
-        if ($depart <= $arrivee) {
+        if ($depart >= $arrivee) {
             $erreurs[] = "Le départ doit être strictement après l'arrivée.";
         }
 
+        return $erreurs;
+    }
+
+    public function checkThirtyNight($arrivee, $depart) {
+        // Scinde pour avoir le premier nombre de la date 
+        // Scinder($arrivee,2)
+
+        // Une condition si la soustraction de $arrivee et $depart 
+        // est inferieur à 30 
+        // si oui , donne une erreur , si non , on passe 
+    }
+
+    public function checkCapacite($enfant , $adulte, $bungalow): array {
+        $erreurs = [];    
+
+        if ($bungalow === null) {
+            $erreurs[] = "Ce bungalow n'existe pas.";
+        }
+
+        if ($adulte < 1) {
+            $erreurs[] = "Ils faut au moins un adulte.";
+        }
+
+        $new_enfant = intdiv($enfant + 1, 2);
+
+        if (($adulte + $new_enfant) > $bungalow['capacite']) {
+            $erreurs[] = "Il n'y a pas assez de place.";
+        }
+        
         return $erreurs;
     }
 }
