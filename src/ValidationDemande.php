@@ -51,7 +51,7 @@ class ValidationDemande {
 
         // Une condition si le nombre de nuits est supérieur à 30
         // si oui, donne une erreur, si non, on passe
-        if ($nuits < 30) {
+        if ($nuits > 30) {
             $erreurs[] = "Un séjour dure 30 nuits au plus (ici $nuits nuits).";
         }
 
@@ -63,6 +63,7 @@ class ValidationDemande {
 
         if ($bungalow === null) {
             $erreurs[] = "Ce bungalow n'existe pas.";
+            return;
         }
 
         if ($adulte < 1) {
