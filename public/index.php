@@ -66,7 +66,7 @@ Flight::route('POST /devis', function () {
     $depart = Dates::lire($saisie['depart']);
 
     $validation = new ValidationDemande();
-    $erreurs = $validation->checkDate($arrivee, $depart);
+    $erreurs = $validation->checkDate($arrivee, $depart, Dates::lire($jour));
 
     page([
         'saisie' => $saisie,
