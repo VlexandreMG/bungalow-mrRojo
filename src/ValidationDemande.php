@@ -38,13 +38,24 @@ class ValidationDemande {
         return $erreurs;
     }
 
-    public function checkThirtyNight($arrivee, $depart) {
-        // Scinde pour avoir le premier nombre de la date 
-        // Scinder($arrivee,2)
+    /**
+     * R4 : un séjour dure 30 nuits au plus.
+     * $arrivee et $depart sont des dates valides (checkDate() est passé avant).
+     */
+    public function checkThirtyNight(DateTimeImmutable $arrivee, DateTimeImmutable $depart): array {
+        $erreurs = [];
 
-        // Une condition si la soustraction de $arrivee et $depart 
-        // est inferieur à 30 
-        // si oui , donne une erreur , si non , on passe 
+        // Nombre de nuits = nombre de jours entre l'arrivée et le départ
+        // (diff() compte les jours réels, même si le séjour change de mois ou d'année)
+        $nuits = $arrivee->diff($depart)->days;
+
+        // Une condition si le nombre de nuits est supérieur à 30
+        // si oui, donne une erreur, si non, on passe
+        if ($nuits < 30) {
+            $erreurs[] = "Un séjour dure 30 nuits au plus (ici $nuits nuits).";
+        }
+
+        return $erreurs;
     }
 
     public function checkCapacite($enfant , $adulte, $bungalow): array {
