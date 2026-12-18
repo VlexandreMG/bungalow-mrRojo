@@ -8,7 +8,7 @@ final class Payement{
     public static function checkIfEcartDeJourInferieur7($reservationId){
         $reservation = Verification::getById($reservationId);
         $ecartJour = Dates::ecartJours($reservation['cree_le'], $reservation['arrivee']);
-        if($ecartJour < 7){
+        if($ecartJour <= 7){
             return true;
         }
         return false;
@@ -16,6 +16,7 @@ final class Payement{
     public static function versement($reservationId){
         $reservation = Verification::getById($reservationId);
         $inf7 = self::checkIfEcartDeJourInferieur7($reservationId);
+        $versement= $reservation['verse'];
         if($inf7){
             $versement = $reservation['net'];
         }
