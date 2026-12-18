@@ -65,6 +65,14 @@ Flight::route('POST /devis', function () {
     $arrivee = Dates::lire($saisie['arrivee']);
     $depart = Dates::lire($saisie['depart']);
 
+    $id_bungalow = $saisie['id_bungalow'];
+    $bungalow = new Bungalow();
+    $bung = $bungalow->getBungalowById($id_bungalow);
+    
+    $adulte = $saisie['adultes'];
+    $enfant = $saisie['enfants'];
+
+    
     $validation = new ValidationDemande();
     $erreurs = $validation->checkDate($arrivee, $depart, Dates::lire($jour));
 
