@@ -63,7 +63,7 @@ class ValidationDemande {
 
         if ($bungalow === null) {
             $erreurs[] = "Ce bungalow n'existe pas.";
-            return;
+            return $erreurs;
         }
 
         if ($adulte < 1) {
