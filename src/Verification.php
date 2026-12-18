@@ -69,9 +69,12 @@ final class Verification
         }
 
         $stmt = Base::ouvrir()->prepare(
-            "UPDATE reservation SET statut = 'ANNULEE' ,annulee_le = now WHERE id = :reservationId"
+            "UPDATE reservation SET statut = 'ANNULEE' ,annulee_le = :annulee_le WHERE id = :reservationId"
         );
-        $stmt->execute(['reservationId' => $reservationId]);
+        $stmt->execute([
+            'reservationId' => $reservationId,
+            'annulee_le' => date('Y-m-d'),
+        ]);
     }
 
     public static function annulerLesReservationEnChevauchement(): array
@@ -84,4 +87,5 @@ final class Verification
 
         return self::getAllReservations();
     }
+   
 }
