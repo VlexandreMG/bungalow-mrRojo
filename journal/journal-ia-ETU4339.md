@@ -8,9 +8,9 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` : le départ et l'arrivée du même jour étaient refusés | Tableau de l'énoncé : 4 cas sur 4, essai Ylang 14 → 16 janvier | `b73c0d8` |
-| 2 | 11h35 | Assistant X, modèle Y | Pourquoi `2027-2-5` est acceptée par ma validation | Gardée | Lecture stricte du format avec `Dates::lire` | Jeu d'essai « départ = arrivée » et essai avec `curl` | `91d2e6c` |
-| 3 | 15h05 | Assistant X, modèle Y | Seuils d'annulation en haute saison | Modifiée | Seuil de 14 jours mal placé : refait avec ma table de décision | Annulations du 28 juillet et du 7 août 2027 | `2a6b9c0` |
+| 1 | à compléter | Claude Code, Claude Opus 5.5 | Compléter mon fichier de routes `app/config/routes.php` | Rejetée | L'IA avait créé des routes dans `app/config/`, des contrôleurs et une classe de validation R1 dans `src/`. Après relecture de la consigne (routes dans `public/index.php`), je lui ai fait déplacer les routes, puis j'ai tout retiré pour repartir étape par étape | Essais curl de R1 (30 février, `2027-2-5`, départ = arrivée, arrivée passée) faits par l'IA ; code finalement non conservé | — |
+| 2 | à compléter | Claude Code, Claude Opus 5.5 | Expliquer comment faire R1 et le fonctionnement global du projet (requête, niveaux, cycle Git) | Gardée (explication, pas de code) | Aucune | Relecture avec `tp-etudiant.md` (§1.1, §1.4, §2.4) | — |
+| 3 | à compléter | Claude Code, Claude Opus 5.5 | Corriger ma route `POST /devis` qui ne faisait que réafficher la page | Gardée | Aucune pour l'instant | Essai curl : champs réaffichés, résultat « Demande du 2026-12-18 : acceptable » | à compléter |
 
 ## Bilan personnel
 
