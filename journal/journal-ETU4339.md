@@ -1,19 +1,32 @@
 **Journal de bord individuel (exemple rempli)**  
    
- **Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
+    
+   
+  **Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
    
     
    
-  **Numéro étudiant :** ETU4339  
+     
    
     
    
-  **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
+   **Numéro étudiant :** ETU4339  
    
- **Journal**  
+    
+   
+     
+   
+    
+   
+   **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
+   
+    
+   
+  **Journal**  
   
 |  |  |  |  |  |  |  |  
 | - | - | - | - | - | - | - |  
+|   |    |    |    |    |    |    |  
 |   |    |    |    |    |    |    |  
 | **N°** |  **Date et heure** |  **Niveau** |  **Tâche réalisée** |  **Hash du commit** |  **Jeu d'essai vérifié** |  **Remarque** |  
 | 1 |  18/12 11h24 |  1 |  Ajout des fichiers journaux(R1) |  05f170a |  Pas de jeu d’essaie |  Pas de remarque |  
@@ -21,14 +34,20 @@
 | 3 |  18/12 13h02 |  1 |  Ajout de la route pour /devis (R1) |  005212c |  Pas de jeu d’essaie |  La route est infamilier. |  
 | 4 |  18/12 13h21 |  1 |  Instancier validationDemande |  `f41cf47` |  Pas de jeu d’essaie |  Les syntaxes sont pas difficiles en faite |  
 | 5 |  18/12 12h50 |  1 |  Convertir arrivee et depart en format `AAAA-MM-JJ` |  `74606de` |  Test avec var_dump |  Pas de remarque |  
+| 6 |  18/12 13h49 |  1 |  Achèvement de R1 : fonction `checkDate()` (dates réelles, arrivée pas dans le passé, départ après l'arrivée) |  `a82b973` |  Date du jour 2026-12-18 : 30 février 2027, `2027-2-5`, 10 → 10 février 2027, 10 → 12 décembre 2026 refusés ; 18 → 20 décembre 2026 et 10 → 13 février 2027 acceptés |  Une date invalide affiche seule son refus |  
   
    
    
    
- **Relectures croisées**  
+    
+   
+    
+   
+  **Relectures croisées**  
   
 |  |  |  |  |  
 | - | - | - | - |  
+|   |    |    |    |  
 |   |    |    |    |  
 | **Niveau** |  **Hash relu** |  **Remarque faite à l'autre** |  **Suite donnée (hash)** |  
 | 1 |  `b73c0d8` |  La requête compte deux fois les fermetures qui touchent une réservation |  `7d8e3f4` |  
@@ -37,10 +56,15 @@
    
    
    
- **Étiquettes de fin de niveau posées par moi**  
+    
+   
+    
+   
+  **Étiquettes de fin de niveau posées par moi**  
   
 |  |  |  |  
 | - | - | - |  
+|   |    |    |  
 |   |    |    |  
 | **Niveau** |  **Étiquette Git** |  **Hash** |  
 | 1 |  `niveau-1` |  `2a6b9c0` |  
@@ -49,3 +73,5 @@
   
    
    
+   
+    

@@ -1,24 +1,25 @@
-# Journal d'usage de l'IA individuel (exemple rempli)
-
-**Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre
-**Numéro étudiant :** ETU4339
-**Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)
-
-## Journal
-
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-|---|---|---|---|---|---|---|---|
-| 1 | à compléter | Claude Code, Claude Opus 5.5 | Compléter mon fichier de routes `app/config/routes.php` | Rejetée | L'IA avait créé des routes dans `app/config/`, des contrôleurs et une classe de validation R1 dans `src/`. Après relecture de la consigne (routes dans `public/index.php`), je lui ai fait déplacer les routes, puis j'ai tout retiré pour repartir étape par étape | Essais curl de R1 (30 février, `2027-2-5`, départ = arrivée, arrivée passée) faits par l'IA ; code finalement non conservé | — |
-| 2 | à compléter | Claude Code, Claude Opus 5.5 | Expliquer comment faire R1 et le fonctionnement global du projet (requête, niveaux, cycle Git) | Gardée (explication, pas de code) | Aucune | Relecture avec `tp-etudiant.md` (§1.1, §1.4, §2.4) | — |
-| 3 | à compléter | Claude Code, Claude Opus 5.5 | Corriger ma route `POST /devis` qui ne faisait que réafficher la page | Gardée | Aucune pour l'instant | Essai curl : champs réaffichés, résultat « Demande du 2026-12-18 : acceptable » | à compléter |
-
-## Bilan personnel
-
-1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».
-2. J'ai compris pourquoi la comparaison de textes `AAAA-MM-JJ` fonctionne pour les dates.
-3. R14 : seule la nuit d'arrivée décide de la saison de l'annulation, pas le reste du séjour.
-
-## Déclaration
-
-- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [x] Je peux expliquer l'ensemble du code livré.
+**Journal d'usage de l'IA individuel (exemple rempli)**  
+**Nom et prénom :** RAKOTOMALALA Andriatsiory Alexandre  
+   
+ **Numéro étudiant :** ETU4339  
+   
+ **Binôme avec :** MIALISOA Tsiky Christelle (ETU4225)  
+**Journal**  
+  
+|  |  |  |  |  |  |  |  |  
+| - | - | - | - | - | - | - | - |  
+| **N°** |  **Heure** |  **Outil et modèle** |  **Demande (résumé en une phrase)** |  **Réponse : gardée, modifiée ou rejetée** |  **Vos modifications** |  **Vérification faite (jeu d'essai, relecture)** |  **Hash du commit** |  
+| 1 |  à compléter |  Claude Code, Claude Opus 5.5 |  Compléter mon fichier de routes `app/config/routes.php` |  Rejetée |  L'IA avait créé des routes dans `app/config/`, des contrôleurs et une classe de validation R1 dans `src/`. Après relecture de la consigne (routes dans `public/index.php`), je lui ai fait déplacer les routes, puis j'ai tout retiré pour repartir étape par étape |  Essais curl de R1 (30 février, `2027-2-5`, départ = arrivée, arrivée passée) faits par l'IA ; code finalement non conservé |  45a163c   |  
+| 2 |  à compléter |  Claude Code, Claude Opus 5.5 |  Expliquer comment faire R1 et le fonctionnement global du projet (requête, niveaux, cycle Git) |  Gardée (explication, pas de code) |  Aucune |  Relecture avec `tp-etudiant.md` (§1.1, §1.4, §2.4) |  45a163c |  
+| 3 |  à compléter |  Claude Code, Claude Opus 5.5 |  Corriger ma route `POST /devis` qui ne faisait que réafficher la page |  Gardée |  Aucune pour l'instant |  Essai curl : champs réaffichés, résultat « Demande du 2026-12-18 : acceptable » |  005212c |  
+| 4 |  à compléter |  Claude Code, Claude Opus 5.5 |  Écrire la ligne qui instancie `ValidationDemande` et appelle `checkDate()` dans la route |  Modifiée |  J'avais écrit la classe avec `namespace src/;` : l'IA l'a corrigé en `namespace Bungalows;` (erreur de syntaxe, et Composer ne charge que `Bungalows`) et a ajouté le `use` dans `index.php` |  `php -l` sur les deux fichiers, `POST /devis` répond |  f41cf47 |  
+| 5 |  à compléter |  Claude Code, Claude Opus 5.5 |  Transformer arrivée et départ au format `AAAA-MM-JJ` avant de les passer à `checkDate()` |  Modifiée |  Ma demande aurait corrigé les dates fausses (`2027-02-30` → `2027-03-02`) au lieu de les refuser : remplacée par `Dates::lire()`, qui renvoie `null` si la date est invalide |  Essais : `2027-02-10` → date, `2027-02-30`, `2027-2-5` et vide → `null` |  74606de |  
+| 6 |  à compléter |  Claude Code, Claude Opus 5.5 |  Remplir la fonction `checkDate()` (R1) |  Modifiée |  Mes deux conditions remplacées : `($arrivee > $depart) && ($arrivee < $depart)` était toujours faux, et le test sur `'2026-02-30'` ne couvrait qu'un cas. Ajout d'un 3e paramètre `$jour` et retour d'un tableau de refus |  Jeux d'essai R1 avec curl (date du jour 2026-12-18) : 30 février, `2027-2-5`, 10 → 10 février, 10 → 12 décembre 2026 refusés ; 18 → 20 décembre 2026 et 10 → 13 février 2027 acceptés |  a82b973 |  
+| 7 |  à compléter |  Claude Code, Claude Opus 5.5 |  Pourquoi `checkDate()` retourne un tableau, et pourquoi le type `?DateTimeImmutable` |  Gardée (explication, pas de code) |  Aucune |  Relecture de la vue `accueil.php` (`foreach` sur les erreurs) et du §2.4 de l'énoncé |  — |  
+  
+   
+**Bilan personnel**  
+1. J’ai un meilleur contrôle de mon code lorsque je reflechis avant d’utiliser l’IA.  
+**Déclaration**  
+- Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.  
+- Je peux expliquer l'ensemble du code livré.  
