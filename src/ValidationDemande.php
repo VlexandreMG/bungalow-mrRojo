@@ -38,6 +38,15 @@ class ValidationDemande {
         return $erreurs;
     }
 
+    public function checkThirtyNight($arrivee, $depart) {
+        // Scinde pour avoir le premier nombre de la date 
+        // Scinder($arrivee,2)
+
+        // Une condition si la soustraction de $arrivee et $depart 
+        // est inferieur à 30 
+        // si oui , donne une erreur , si non , on passe 
+    }
+
     public function checkCapacite($enfant , $adulte, $bungalow): array {
         $erreurs = [];    
 
