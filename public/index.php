@@ -76,7 +76,10 @@ Flight::route('POST /devis', function () {
     $validation = new ValidationDemande();
     $erreurs = $validation->checkDate($arrivee, $depart, Dates::lire($jour));
     if ($erreurs === []) {
-        $erreurs = array_merge($erreurs, $validation->checkCapacite($enfant, $adulte, $bung));
+        $erreurs = array_merge(
+            $validation->checkThirtyNight($arrivee, $depart),
+            $validation->checkCapacite($enfant, $adulte, $bung),
+    );
     }
 
     page([
